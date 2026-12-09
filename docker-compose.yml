@@ -1,0 +1,50 @@
+# Production-style stack: PostgreSQL + one-off migrations + the web app.
+# Put a TLS reverse proxy (Caddy / Nginx / Cloudflare) in front of port 3000.
+# Secrets come from `.env` next to this file (see .env.example).
+services:
+  database:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rootpath
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: rootpath
+    volumes:
+      - database-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rootpath -d rootpath"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  migrate:
+    build: { context: ., target: migrator }
+    environment:
+      DATABASE_URL: postgres://rootpath:${POSTGRES_PASSWORD}@database:5432/rootpath
+    depends_on:
+      database: { condition: service_healthy }
+    restart: "no"
+
+  web:
+    build: { context: ., target: runtime }
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://rootpath:${POSTGRES_PASSWORD}@database:5432/rootpath
+      # The reverse proxy sets these headers; adapter-node uses them for the client IP and HTTPS.
+      ADDRESS_HEADER: X-Forwarded-For
+      XFF_DEPTH: "1"
+      PROTOCOL_HEADER: X-Forwarded-Proto
+      HOST_HEADER: X-Forwarded-Host
+      BODY_SIZE_LIMIT: 11M  # receipts are capped at 10 MB
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - receipt-uploads:/data/uploads
+    depends_on:
+      database: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+
+volumes:
+  database-data:
+  receipt-uploads:
