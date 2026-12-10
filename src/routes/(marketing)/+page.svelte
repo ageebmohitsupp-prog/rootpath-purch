@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import Icon from '#lib/components/Icon.svelte';
 	import ProductIllustration from '#lib/components/ProductIllustration.svelte';
+	import SeoHead from '#lib/components/SeoHead.svelte';
 	import { getCategoryTheme } from '#lib/shared/categoryThemes.ts';
 	import {
 		ABOUT_CONTENT,
@@ -33,15 +34,12 @@
 	const heroChartBars = [42, 58, 49, 71, 64, 86];
 </script>
 
-<svelte:head>
-	<title>Rootpath — منصة مشتريات الشركات بالآجل</title>
-	<meta
-		name="description"
-		content="Rootpath بوابة مشتريات الشركات في السعودية: أسعار تعاقدية، حد ائتماني ودفع آجل، فواتير ضريبية متوافقة مع زاتكا، وكشف حساب لحظي."
-	/>
-	<meta property="og:title" content="Rootpath — منصة مشتريات الشركات" />
-	<meta property="og:image" content="/brand/icon-512.png" />
-</svelte:head>
+<SeoHead
+	title="Rootpath — منصة مشتريات الشركات بالآجل"
+	description="Rootpath بوابة مشتريات الشركات في السعودية: أسعار تعاقدية، حد ائتماني ودفع آجل، فواتير ضريبية متوافقة مع زاتكا، وكشف حساب لحظي."
+	canonicalPath="/"
+	structuredData={data.structuredData}
+/>
 
 <!-- ═══ Hero ═══ -->
 <section class="hero">
@@ -149,7 +147,7 @@
 		<div class="grid product-grid">
 			{#each visibleProducts as product (product.id)}
 				<article class="card card-interactive product-card">
-					<ProductIllustration categorySlug={product.categorySlug} height={160} />
+					<ProductIllustration categorySlug={product.categorySlug} imageKey={product.imageKey} height={160} />
 					<span class="product-category">{product.categoryNameAr}</span>
 					<h3>{product.nameAr}</h3>
 					<span class="muted small">{product.unitLabelAr}</span>
@@ -231,6 +229,7 @@
 					<li><Icon name="check" size={16} strokeWidth={2.4} />{value}</li>
 				{/each}
 			</ul>
+			<a class="about-more" href="/about">اعرفوا أكثر عنا وكلمة الرئيس التنفيذي ←</a>
 		</div>
 		<div class="fact-grid">
 			{#each ABOUT_CONTENT.facts as fact (fact.label)}
@@ -309,7 +308,7 @@
 					<button class="button button-primary button-large button-block" disabled={isSubmittingRequest}>
 						{isSubmittingRequest ? 'جارٍ الإرسال…' : 'إرسال طلب فتح الحساب'}
 					</button>
-					<p class="muted small join-privacy">بالإرسال توافقون على الشروط وسياسة الخصوصية. لا نشارك بياناتكم مع أي طرف.</p>
+					<p class="muted small join-privacy">بالإرسال توافقون على <a href="/terms">الشروط والأحكام</a> و<a href="/privacy">سياسة الخصوصية</a>. لا نشارك بياناتكم لأغراض تسويقية.</p>
 				</form>
 			{/if}
 		</div>
@@ -860,6 +859,10 @@
 		.about-layout {
 			grid-template-columns: 1fr;
 		}
+	}
+	.about-more {
+		font-weight: 700;
+		color: var(--color-forest-700);
 	}
 	.about-text {
 		font-size: 16.5px;

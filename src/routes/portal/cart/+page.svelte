@@ -53,7 +53,7 @@
 				<ul class="cart-lines">
 					{#each data.cart.lines as line (line.productId)}
 						<li class="cart-line">
-							<div class="cart-thumb"><ProductIllustration categorySlug={line.categorySlug} height={64} /></div>
+							<div class="cart-thumb"><ProductIllustration categorySlug={line.categorySlug} imageKey={line.imageKey} height={64} /></div>
 							<div class="cart-line-info">
 								<strong>{line.nameAr}</strong>
 								<span class="muted small"><span class="number">{line.sku}</span> · <Money halalas={line.unitPriceHalalas} /> / {line.unitLabelAr}</span>

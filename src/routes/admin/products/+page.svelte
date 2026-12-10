@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
 	import Money from '#lib/components/Money.svelte';
+	import { productImageUrl } from '#lib/shared/productImages.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -22,7 +23,9 @@
 		<tbody>
 			{#each data.products as { product, categoryNameAr } (product.id)}
 				<tr>
-					<td><a href="/admin/products/{product.id}"><strong>{product.nameAr}</strong></a>{#if product.isFeatured} <span class="badge badge-brand">مميز</span>{/if}</td>
+					<td class="product-cell">
+						{#if product.imageKey}<img class="product-thumb" src={productImageUrl(product.imageKey)} alt="" width="40" height="40" loading="lazy" />{:else}<span class="product-thumb product-thumb-empty" title="بدون صورة"></span>{/if}
+						<a href="/admin/products/{product.id}"><strong>{product.nameAr}</strong></a>{#if product.isFeatured} <span class="badge badge-brand">مميز</span>{/if}</td>
 					<td class="number">{product.sku}</td>
 					<td>{categoryNameAr}</td>
 					<td>{product.unitLabelAr}</td>
@@ -34,3 +37,23 @@
 		</tbody>
 	</table>
 </div>
+
+<style>
+	.product-cell {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+	.product-thumb {
+		flex: none;
+		width: 40px;
+		height: 40px;
+		border-radius: 8px;
+		object-fit: contain;
+		background: var(--color-cream-100);
+	}
+	.product-thumb-empty {
+		display: inline-block;
+		border: 1px dashed var(--color-cream-400);
+	}
+</style>

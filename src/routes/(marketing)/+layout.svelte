@@ -10,7 +10,7 @@
 		{ href: '/#products', label: 'المنتجات' },
 		{ href: '/#how', label: 'كيف تعمل' },
 		{ href: '/#features', label: 'المزايا' },
-		{ href: '/#about', label: 'من نحن' },
+		{ href: '/about', label: 'من نحن' },
 		{ href: '/#faq', label: 'الأسئلة الشائعة' }
 	];
 
@@ -19,10 +19,17 @@
 		{
 			title: 'الشركة',
 			links: [
-				{ href: '/#about', label: 'من نحن' },
+				{ href: '/about', label: 'من نحن' },
 				{ href: '/#join', label: 'افتح حساب' },
 				{ href: '/#faq', label: 'الأسئلة الشائعة' },
 				{ href: '/login', label: 'دخول العملاء' }
+			]
+		},
+		{
+			title: 'قانوني',
+			links: [
+				{ href: '/privacy', label: 'سياسة الخصوصية' },
+				{ href: '/terms', label: 'الشروط والأحكام' }
 			]
 		}
 	];
@@ -126,7 +133,7 @@
 	.footer-grid {
 		display: grid;
 		gap: 32px;
-		grid-template-columns: 2fr repeat(3, 1fr);
+		grid-template-columns: 2fr repeat(4, 1fr);
 	}
 	@media (max-width: 800px) {
 		.footer-grid {

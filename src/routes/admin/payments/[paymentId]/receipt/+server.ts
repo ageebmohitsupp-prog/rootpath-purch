@@ -10,10 +10,10 @@ import type { RequestHandler } from './$types';
 export const GET: RequestHandler = async (event) => {
 	requirePlatformStaff(event, 'admin:review_payments');
 	const paymentId = uuidField.safeParse(event.params.paymentId);
-	if (!paymentId.success) error(404, { message: 'الإيصال غير موجود' });
+	if (!paymentId.success) error(404, 'الإيصال غير موجود');
 
 	const receipt = await getPaymentReceipt(paymentId.data, null);
-	if (!receipt?.receiptStorageKey || !receipt.receiptMimeType) error(404, { message: 'الإيصال غير موجود' });
+	if (!receipt?.receiptStorageKey || !receipt.receiptMimeType) error(404, 'الإيصال غير موجود');
 
 	const fileBytes = await readReceiptFile(receipt.receiptStorageKey);
 	await recordAuditEvent(event.locals.auditContext, {

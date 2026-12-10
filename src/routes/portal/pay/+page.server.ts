@@ -29,7 +29,7 @@ export const load: PageServerLoad = async (event) => {
 	if (!target) redirect(303, '/portal/invoices');
 
 	const preview = await previewPaymentTarget(currentUser.companyId, target);
-	if (!preview) error(404, { message: 'لا يوجد مبلغ مستحق للدفع هنا. ربما سُدد مسبقاً.' });
+	if (!preview) error(404, 'لا يوجد مبلغ مستحق للدفع هنا. ربما سُدد مسبقاً.');
 
 	return {
 		preview,

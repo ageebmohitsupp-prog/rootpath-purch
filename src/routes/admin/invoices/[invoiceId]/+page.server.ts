@@ -8,8 +8,8 @@ import type { PageServerLoad } from './$types';
 export const load: PageServerLoad = async (event) => {
 	requirePlatformStaff(event);
 	const invoiceId = uuidField.safeParse(event.params.invoiceId);
-	if (!invoiceId.success) error(404, { message: 'الفاتورة غير موجودة' });
+	if (!invoiceId.success) error(404, 'الفاتورة غير موجودة');
 	const invoice = await getInvoiceDetails(invoiceId.data, null);
-	if (!invoice) error(404, { message: 'الفاتورة غير موجودة' });
+	if (!invoice) error(404, 'الفاتورة غير موجودة');
 	return { invoice, qrCodeSvg: renderQrCodeSvg(invoice.zatcaQrPayload) };
 };

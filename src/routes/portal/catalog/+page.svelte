@@ -78,7 +78,7 @@
 			{@const discount = savingsPercent(product.unitPriceHalalas, product.listPriceHalalas)}
 			<article class="card card-interactive product-card">
 				<div class="product-media">
-					<ProductIllustration categorySlug={product.categorySlug} height={150} />
+					<ProductIllustration categorySlug={product.categorySlug} imageKey={product.imageKey} height={150} />
 					{#if discount > 0}<span class="discount-tag number">-{discount}%</span>{/if}
 				</div>
 				<span class="product-category">{product.categoryNameAr}</span>

@@ -11,6 +11,7 @@ export interface CartLine extends LineAmounts {
 	nameAr: string;
 	unitLabelAr: string;
 	categorySlug: string;
+	imageKey: string | null;
 	unitPriceHalalas: number;
 	quantity: number;
 }
@@ -30,6 +31,7 @@ export async function getCart(userId: string, executor: DatabaseExecutor = datab
 			nameAr: products.nameAr,
 			unitLabelAr: products.unitLabelAr,
 			categorySlug: productCategories.slug,
+			imageKey: products.imageKey,
 			unitPriceHalalas: products.unitPriceHalalas,
 			quantity: cartItems.quantity
 		})

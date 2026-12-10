@@ -174,7 +174,7 @@
 		<div class="grid reorder-grid">
 			{#each data.frequentlyOrderedProducts as product (product.id)}
 				<form method="POST" action="/portal/catalog?/addToCart" class="card card-interactive reorder-card">
-					<ProductIllustration categorySlug={product.categorySlug} height={84} />
+					<ProductIllustration categorySlug={product.categorySlug} imageKey={product.imageKey} height={84} />
 					<div class="stack reorder-text">
 						<strong>{product.nameAr}</strong>
 						<span class="muted small"><Money halalas={product.unitPriceHalalas} /> / {product.unitLabelAr}</span>

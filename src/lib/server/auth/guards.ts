@@ -24,10 +24,10 @@ export function requireSignedInUser(event: Pick<RequestEvent, 'locals' | 'url'>)
 export function requireCompanyUser(event: Pick<RequestEvent, 'locals' | 'url'>, permission?: Permission): CompanyUser {
 	const currentUser = requireSignedInUser(event);
 	if (!isCompanyRole(currentUser.role) || !currentUser.companyId || !currentUser.companyName) {
-		error(403, { message: 'هذه الصفحة مخصصة لحسابات الشركات.' });
+		error(403, 'هذه الصفحة مخصصة لحسابات الشركات.');
 	}
 	if (permission && !roleHasPermission(currentUser.role, permission)) {
-		error(403, { message: 'ليس لديك صلاحية لتنفيذ هذا الإجراء.' });
+		error(403, 'ليس لديك صلاحية لتنفيذ هذا الإجراء.');
 	}
 	return currentUser as CompanyUser;
 }
@@ -35,7 +35,7 @@ export function requireCompanyUser(event: Pick<RequestEvent, 'locals' | 'url'>, 
 export function requirePlatformStaff(event: Pick<RequestEvent, 'locals' | 'url'>, permission: Permission = 'admin:access'): AuthenticatedUser {
 	const currentUser = requireSignedInUser(event);
 	if (!isPlatformRole(currentUser.role) || !roleHasPermission(currentUser.role, permission)) {
-		error(403, { message: 'ليس لديك صلاحية لتنفيذ هذا الإجراء.' });
+		error(403, 'ليس لديك صلاحية لتنفيذ هذا الإجراء.');
 	}
 	return currentUser;
 }

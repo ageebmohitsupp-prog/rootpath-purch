@@ -158,6 +158,8 @@ export const products = pgTable(
 		unitPriceHalalas: halalas('unit_price_halalas').notNull(),
 		/** Optional market price shown struck-through. */
 		listPriceHalalas: halalas('list_price_halalas'),
+		/** Random id of the uploaded photo (files: products/<key>-400.webp and -800.webp). Null → category illustration. */
+		imageKey: text('image_key'),
 		isActive: boolean('is_active').notNull().default(true),
 		isFeatured: boolean('is_featured').notNull().default(false),
 		createdAt: createdAt(),

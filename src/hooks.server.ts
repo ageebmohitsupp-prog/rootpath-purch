@@ -27,6 +27,9 @@ const SECURITY_HEADERS: Record<string, string> = {
 	'Cross-Origin-Resource-Policy': 'same-origin'
 };
 
+/** Private areas must never appear in search results, even if a link leaks. */
+const NON_INDEXABLE_PATH_PREFIXES = ['/portal', '/admin', '/api', '/login', '/logout'];
+
 const MUTATING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
 export const handle: Handle = async ({ event, resolve }) => {
@@ -69,6 +72,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	for (const [headerName, headerValue] of Object.entries(SECURITY_HEADERS)) {
 		response.headers.set(headerName, headerValue);
+	}
+	if (NON_INDEXABLE_PATH_PREFIXES.some((prefix) => event.url.pathname.startsWith(prefix))) {
+		response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 	}
 	if (isProduction) {
 		response.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');

@@ -90,6 +90,7 @@ The full permission map is in `src/lib/shared/roles.ts`.
   - Invoice numbers come from DB sequences.
   - A ZATCA-style invoice hash chain makes tampering evident.
 - **Audit log:** every financial and admin action is recorded with user, IP and details. `audit_logs` and `ledger_entries` are **append-only**, enforced by database triggers, so even the app cannot edit or delete them.
+- **Product photos:** admins upload JPG/PNG/WebP (≤8 MB, checked by magic bytes and a pixel limit). Each photo is re-encoded by `sharp` into 400 px and 800 px WebP (which strips EXIF/GPS) and served from `/media/products/` with year-long caching.
 - **Uploads:** receipts are checked by magic bytes (PDF/PNG/JPEG/WebP, ≤10 MB) and stored outside the web root under random names. They are served only to staff, with a sandbox CSP.
 - **Payments:** the payment status is always re-fetched from Moyasar's API (webhook bodies are never trusted). The webhook secret is checked with a constant-time compare, and completion is idempotent.
 
@@ -109,7 +110,8 @@ docker compose up -d --build
 Checklist:
 - [ ] `ORIGIN` = the exact public `https://` URL (CSRF checks depend on it)
 - [ ] Daily `pg_dump` backups, stored off the server, with a tested restore
-- [ ] Back up the `receipt-uploads` volume
+- [ ] Back up the `receipt-uploads` volume (receipts and product photos)
+- [ ] Submit `https://<domain>/sitemap.xml` in Google Search Console
 - [ ] Run migrations on every deploy (the `migrate` service does this)
 - [ ] Monitor `/healthz` with an uptime checker
 - [ ] To scale beyond one instance, move the in-memory rate limiter to Redis (login lockout is already in the database)
@@ -120,6 +122,7 @@ Checklist:
 - Bank details for transfers: `BANK_NAME`, `BANK_ACCOUNT_HOLDER`, `BANK_IBAN`
 - Moyasar keys: `MOYASAR_SECRET_KEY`, `MOYASAR_WEBHOOK_SECRET` (webhook URL: `https://<domain>/api/payments/moyasar/webhook`)
 - Contact details and "about" figures in `src/lib/content/landingContent.ts`
+- CEO name, title, photo (`photoUrl`) and message, plus the `[—]` blanks in the privacy policy and terms, in `src/lib/content/companyPages.ts`. **Have the privacy policy and terms reviewed by a lawyer before launch.**
 - Product catalog and prices (via the admin panel, or edit `scripts/seed.ts`)
 
 ## ZATCA note

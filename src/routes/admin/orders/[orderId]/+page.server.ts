@@ -8,9 +8,9 @@ import type { Actions, PageServerLoad } from './$types';
 export const load: PageServerLoad = async (event) => {
 	requirePlatformStaff(event, 'admin:manage_orders');
 	const orderId = uuidField.safeParse(event.params.orderId);
-	if (!orderId.success) error(404, { message: 'الطلب غير موجود' });
+	if (!orderId.success) error(404, 'الطلب غير موجود');
 	const order = await getOrderDetails(orderId.data, null);
-	if (!order) error(404, { message: 'الطلب غير موجود' });
+	if (!order) error(404, 'الطلب غير موجود');
 	return { order, nextStatuses: allowedNextFulfilmentStatuses(order.status) };
 };
 

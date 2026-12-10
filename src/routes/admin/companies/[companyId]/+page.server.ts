@@ -9,7 +9,7 @@ import type { Actions, PageServerLoad } from './$types';
 
 function readCompanyId(rawCompanyId: string): string {
 	const parsed = uuidField.safeParse(rawCompanyId);
-	if (!parsed.success) error(404, { message: 'الشركة غير موجودة' });
+	if (!parsed.success) error(404, 'الشركة غير موجودة');
 	return parsed.data;
 }
 
@@ -17,7 +17,7 @@ export const load: PageServerLoad = async (event) => {
 	requirePlatformStaff(event, 'admin:manage_companies');
 	const companyId = readCompanyId(event.params.companyId);
 	const companyDetails = await getCompanyForAdmin(companyId);
-	if (!companyDetails) error(404, { message: 'الشركة غير موجودة' });
+	if (!companyDetails) error(404, 'الشركة غير موجودة');
 
 	const ninetyDaysAgo = new Date(Date.now() - 90 * 86_400_000);
 	const statement = await getAccountStatement(companyId, ninetyDaysAgo, new Date(Date.now() + 86_400_000));

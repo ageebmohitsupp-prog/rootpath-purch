@@ -9,10 +9,10 @@ import type { Actions, PageServerLoad } from './$types';
 export const load: PageServerLoad = async (event) => {
 	const currentUser = requireCompanyUser(event);
 	const orderId = uuidField.safeParse(event.params.orderId);
-	if (!orderId.success) error(404, { message: 'الطلب غير موجود' });
+	if (!orderId.success) error(404, 'الطلب غير موجود');
 
 	const order = await getOrderDetails(orderId.data, currentUser.companyId);
-	if (!order) error(404, { message: 'الطلب غير موجود' });
+	if (!order) error(404, 'الطلب غير موجود');
 
 	return {
 		order,

@@ -65,6 +65,7 @@ export async function getFrequentlyOrderedProducts(companyId: string, limit = 4)
 			nameAr: products.nameAr,
 			unitLabelAr: products.unitLabelAr,
 			unitPriceHalalas: products.unitPriceHalalas,
+			imageKey: products.imageKey,
 			categorySlug: productCategories.slug,
 			timesOrdered: sql<number>`count(*)::int`
 		})

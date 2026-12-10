@@ -14,13 +14,13 @@ import type { RequestHandler } from './$types';
 export const GET: RequestHandler = async (event) => {
 	const currentUser = requireCompanyUser(event);
 	const paymentId = uuidField.safeParse(event.params.paymentId);
-	if (!paymentId.success) error(404, { message: 'عملية الدفع غير موجودة' });
+	if (!paymentId.success) error(404, 'عملية الدفع غير موجودة');
 
 	const [payment] = await database
 		.select({ id: payments.id })
 		.from(payments)
 		.where(and(eq(payments.id, paymentId.data), eq(payments.companyId, currentUser.companyId)));
-	if (!payment) error(404, { message: 'عملية الدفع غير موجودة' });
+	if (!payment) error(404, 'عملية الدفع غير موجودة');
 
 	let outcome: 'completed' | 'pending' | 'failed';
 	try {

@@ -1,17 +1,25 @@
 <script lang="ts">
 	import { getCategoryTheme } from '#lib/shared/categoryThemes.ts';
+	import { productImageUrl } from '#lib/shared/productImages.ts';
 
 	interface Props {
 		categorySlug: string;
+		/** Uploaded photo; when missing, the category illustration is drawn instead. */
+		imageKey?: string | null;
+		/** Alt text for the photo (product name). */
+		imageAlt?: string;
 		/** Height of the coloured tile in pixels. */
 		height?: number;
 	}
 
-	let { categorySlug, height = 150 }: Props = $props();
+	let { categorySlug, imageKey = null, imageAlt = '', height = 150 }: Props = $props();
 	const theme = $derived(getCategoryTheme(categorySlug));
 </script>
 
 <div class="tile" style:background={theme.background} style:color={theme.ink} style:height="{height}px">
+	{#if imageKey}
+		<img class="photo" src={productImageUrl(imageKey)} alt={imageAlt} loading="lazy" decoding="async" width="400" height="400" />
+	{:else}
 	<div class="art">
 		{#if categorySlug === 'office'}
 			<svg width="104" height="88" viewBox="0 0 96 80" fill="none" aria-hidden="true"><rect x="22" y="14" width="52" height="60" rx="4" fill="#fff" stroke="currentColor" stroke-opacity=".25" transform="rotate(-7 48 44)" /><rect x="22" y="10" width="52" height="60" rx="4" fill="#fff" stroke="currentColor" stroke-opacity=".4" /><path d="M32 26h32M32 34h32M32 42h20" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55" /><rect x="32" y="52" width="14" height="8" rx="2" fill="currentColor" opacity=".25" /></svg>
@@ -25,6 +33,7 @@
 			<svg width="110" height="90" viewBox="0 0 100 82" fill="none" aria-hidden="true"><rect x="10" y="8" width="80" height="50" rx="5" fill="#fff" stroke="currentColor" stroke-opacity=".4" stroke-width="1.5" /><rect x="16" y="14" width="68" height="38" rx="2" fill="currentColor" opacity=".14" /><path d="M22 44l14-14 10 8 16-16 16 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6" /><path d="M44 58l-4 14h20l-4-14" fill="currentColor" opacity=".3" /><rect x="32" y="72" width="36" height="4" rx="2" fill="currentColor" opacity=".45" /></svg>
 		{/if}
 	</div>
+	{/if}
 </div>
 
 <style>
@@ -34,6 +43,17 @@
 		justify-content: center;
 		border-radius: var(--radius-medium);
 		overflow: hidden;
+	}
+	.photo {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		padding: 8%;
+		mix-blend-mode: multiply;
+		transition: transform 0.5s var(--ease-out);
+	}
+	:global(.card-interactive:hover) .photo {
+		transform: scale(1.04);
 	}
 	.art {
 		transition: transform 0.5s var(--ease-out);

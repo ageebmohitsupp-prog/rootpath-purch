@@ -12,6 +12,7 @@ export interface CatalogProduct {
 	listPriceHalalas: number | null;
 	categoryId: number;
 	categorySlug: string;
+	imageKey: string | null;
 	categoryNameAr: string;
 }
 
@@ -31,6 +32,7 @@ const catalogProductColumns = {
 	unitLabelAr: products.unitLabelAr,
 	unitPriceHalalas: products.unitPriceHalalas,
 	listPriceHalalas: products.listPriceHalalas,
+	imageKey: products.imageKey,
 	categoryId: products.categoryId,
 	categorySlug: productCategories.slug,
 	categoryNameAr: productCategories.nameAr
@@ -86,6 +88,7 @@ export async function listFeaturedProductsForPublicPage(limit = 8) {
 			id: products.id,
 			nameAr: products.nameAr,
 			unitLabelAr: products.unitLabelAr,
+			imageKey: products.imageKey,
 			categorySlug: productCategories.slug,
 			categoryNameAr: productCategories.nameAr
 		})

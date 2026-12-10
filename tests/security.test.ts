@@ -60,3 +60,18 @@ describe('input validation', () => {
 		expect(z.object({ note: cleanText(5) }).safeParse({ note: '123456' }).success).toBe(false);
 	});
 });
+
+describe('product photo storage', async () => {
+	const { readProductImage, storeProductImage } = await import('../src/lib/server/storage/productImageStorage');
+
+	it('refuses any served file name that is not a generated key', async () => {
+		expect(await readProductImage('../../.env')).toBeNull();
+		expect(await readProductImage('..%2F.env-400.webp')).toBeNull();
+		expect(await readProductImage(`${'a'.repeat(32)}-999.webp`)).toBeNull();
+	});
+
+	it('rejects files that are not real images before decoding them', async () => {
+		const fakeImage = new File(['<?php echo "hi"; ?>'], 'photo.png', { type: 'image/png' });
+		expect(await storeProductImage(fakeImage)).toEqual({ ok: false, reason: 'unsupported_type' });
+	});
+});

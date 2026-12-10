@@ -42,6 +42,7 @@
 		"drizzle-orm": "^0.45.4",
 		"postgres": "^4.3.0",
 		"qrcode-svg": "^1.1.0",
+		"sharp": "^0.34.5",
 		"zod": "^4.6.7"
 	},
 	"engines": {

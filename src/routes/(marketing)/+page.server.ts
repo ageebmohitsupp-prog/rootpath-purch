@@ -6,13 +6,30 @@ import { commercialRegistrationField, emailField, parseFormSubmission, requiredT
 import { consumeRateLimit, RATE_LIMIT_RULES } from '#lib/server/security/rateLimiter.ts';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ setHeaders }) => {
+/** Organization + WebSite JSON-LD so search engines show the brand correctly. */
+function buildHomepageStructuredData(siteOrigin: string) {
+	return [
+		{
+			'@context': 'https://schema.org',
+			'@type': 'Organization',
+			name: 'Rootpath',
+			url: siteOrigin,
+			logo: `${siteOrigin}/brand/icon-512.png`,
+			description: 'منصة مشتريات الشركات في السعودية: أسعار تعاقدية، حد ائتماني، وفواتير ضريبية إلكترونية.',
+			areaServed: 'SA'
+		},
+		{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rootpath', url: siteOrigin, inLanguage: 'ar-SA' }
+	];
+}
+
+export const load: PageServerLoad = async ({ setHeaders, url }) => {
 	const [categories, featuredProducts] = await Promise.all([listCategoriesWithCounts(), listFeaturedProductsForPublicPage(8)]);
 	// Public, identical for every visitor: let browsers/CDN cache it briefly.
 	setHeaders({ 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300' });
 	return {
 		categories,
 		featuredProducts,
+		structuredData: buildHomepageStructuredData(url.origin),
 		expectedVolumeOptions: Object.entries(EXPECTED_VOLUME_LABELS_AR).map(([value, label]) => ({ value, label }))
 	};
 };
