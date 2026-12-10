@@ -122,7 +122,7 @@ Checklist:
 - Bank details for transfers: `BANK_NAME`, `BANK_ACCOUNT_HOLDER`, `BANK_IBAN`
 - Moyasar keys: `MOYASAR_SECRET_KEY`, `MOYASAR_WEBHOOK_SECRET` (webhook URL: `https://<domain>/api/payments/moyasar/webhook`)
 - Contact details and "about" figures in `src/lib/content/landingContent.ts`
-- CEO name, title, photo (`photoUrl`) and message, plus the `[—]` blanks in the privacy policy and terms, in `src/lib/content/companyPages.ts`. **Have the privacy policy and terms reviewed by a lawyer before launch.**
+- The `[—]` blanks in the privacy policy and terms (return policy, dispute jurisdiction), in `src/lib/content/companyPages.ts`. **Have the privacy policy and terms reviewed by a lawyer before launch.**
 - Product catalog and prices (via the admin panel, or edit `scripts/seed.ts`)
 
 ## ZATCA note

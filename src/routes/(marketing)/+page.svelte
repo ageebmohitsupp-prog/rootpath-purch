@@ -229,7 +229,7 @@
 					<li><Icon name="check" size={16} strokeWidth={2.4} />{value}</li>
 				{/each}
 			</ul>
-			<a class="about-more" href="/about">اعرفوا أكثر عنا وكلمة الرئيس التنفيذي ←</a>
+			<a class="about-more" href="/about">اعرفوا أكثر عنا ←</a>
 		</div>
 		<div class="fact-grid">
 			{#each ABOUT_CONTENT.facts as fact (fact.label)}
